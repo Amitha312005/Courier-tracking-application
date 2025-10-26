@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Courier Tracking System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Courier Tracking Application</h1>
+    <nav>
+      <button onclick="showHome()">Home</button>
+      <button onclick="showHistory()">History</button>
+    </nav>
+  </header>
+
+  <!-- Introduction Section -->
+  <div class="container" id="introSection">
+    <h2>Welcome to Courier Tracking Application</h2>
+    <p>
+      Easily track your shipments in real time. Get instant updates on the status of your orders, 
+      from confirmation to delivery, all in one place.
+    </p>
+    <p>
+        View detailed order information, product specifics, price breakdowns,
+         and delivery details — everything you need to stay informed.
+    </p>
+    <p>
+      Keep a history of all your tracked orders and never lose track of your
+      shipments again!
+    </p>
+    <button onclick="startTracking()">Get Started</button>
+  </div>
+
+  <!-- Home Section -->
+  <div class="container hidden" id="homeSection">
+    <h2>Track Your Order</h2>
+    <input type="text" id="trackingInput" placeholder="Enter Tracking ID" />
+    <button onclick="trackCourier()">Track</button>
+
+    <!-- Order Card -->
+    <div id="orderCard" class="hidden">
+      <div class="details-container">
+
+        <!-- LEFT COLUMN -->
+        <div class="left-column">
+          <h3>Order Details</h3>
+          <div class="order-details" id="orderDetails"></div>
+
+          <h3>Product Details</h3>
+          <div class="product-details" id="productDetails"></div>
+
+          <h3>Tracking Progress</h3>
+          <div class="timeline-vertical" id="timelineVertical">
+            <div class="step" id="step1">
+              <div class="circle"></div>
+              <p>Order Confirmed</p>
+            </div>
+            <div class="step" id="step2">
+              <div class="circle"></div>
+              <p>Shipped</p>
+            </div>
+            <div class="step" id="step3">
+              <div class="circle"></div>
+              <p>Out for Delivery</p>
+            </div>
+            <div class="step" id="step4">
+              <div class="circle"></div>
+              <p>Delivered</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="right-column">
+          <h3>Price Details</h3>
+          <div class="price-details" id="priceDetails"></div>
+
+          <h3>Delivery Details</h3>
+          <div class="delivery-details" id="deliveryDetails"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- History Section -->
+  <div class="container hidden" id="historySection">
+    <h2>Tracking History</h2>
+    <ul id="historyList"></ul>
+    <button id="clearHistoryBtn" onclick="clearHistory()">Clear History</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
